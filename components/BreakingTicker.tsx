@@ -1,4 +1,4 @@
-import Link from "next/link";
+﻿import Link from "next/link";
 import { connectDB } from "@/lib/db";
 import News from "@/models/News";
 
@@ -13,7 +13,7 @@ export default async function BreakingTicker() {
   try {
     await connectDB();
 
-    const newsItems = await News.find({
+    const newsItems = await (News as any).find({
       status: "published",
       isBreaking: true,
     })
@@ -36,10 +36,10 @@ export default async function BreakingTicker() {
   if (!items.length) return null;
 
   return (
-    <div className="breaking-bar" aria-label="ब्रेकिंग न्यूज़">
+    <div className="breaking-bar" aria-label="à¤¬à¥à¤°à¥‡à¤•à¤¿à¤‚à¤— à¤¨à¥à¤¯à¥‚à¤œà¤¼">
       <span className="breaking-label">
         <span className="breaking-live-dot" />
-        ब्रेकिंग न्यूज़
+        à¤¬à¥à¤°à¥‡à¤•à¤¿à¤‚à¤— à¤¨à¥à¤¯à¥‚à¤œà¤¼
       </span>
 
       <div className="breaking-window">
@@ -53,7 +53,7 @@ export default async function BreakingTicker() {
               {items.map((item, index) => (
                 <span className="breaking-item" key={`${copy}-${item.id}`}>
                   {index > 0 && (
-                    <span className="breaking-separator">✦</span>
+                    <span className="breaking-separator">âœ¦</span>
                   )}
                   <Link href={`/news/n-${item.id}`}>{item.title}</Link>
                 </span>
@@ -65,3 +65,4 @@ export default async function BreakingTicker() {
     </div>
   );
 }
+
