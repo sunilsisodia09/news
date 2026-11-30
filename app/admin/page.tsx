@@ -52,10 +52,11 @@ export default async function AdminPage() {
 
   await connectDB();
 
-  const items = await News.find({})
-    .sort({ updatedAt: -1 })
-    .limit(300)
-    .lean();
+const items = await (News as any)
+  .find({})
+  .sort({ updatedAt: -1 })
+  .limit(300)
+  .lean();
 
   const news = items.map((item: any) => ({
     id: String(item._id),

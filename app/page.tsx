@@ -1,4 +1,4 @@
-import Link from "next/link";
+﻿import Link from "next/link";
 import { connectDB } from "@/lib/db";
 import News from "@/models/News";
 import NewsCard from "@/components/NewsCard";
@@ -9,9 +9,9 @@ import { formatDate } from "@/lib/utils";
 export const dynamic = "force-dynamic";
 
 export const metadata = {
-  title: "उत्तराखंड और देश की ताज़ा खबरें",
+  title: "à¤‰à¤¤à¥à¤¤à¤°à¤¾à¤–à¤‚à¤¡ à¤”à¤° à¤¦à¥‡à¤¶ à¤•à¥€ à¤¤à¤¾à¤œà¤¼à¤¾ à¤–à¤¬à¤°à¥‡à¤‚",
   description:
-    "AP Today News 24 पर पढ़ें उत्तराखंड, देहरादून और देश-दुनिया की सभी ताज़ा हिंदी खबरें।",
+    "AP Today News 24 à¤ªà¤° à¤ªà¤¢à¤¼à¥‡à¤‚ à¤‰à¤¤à¥à¤¤à¤°à¤¾à¤–à¤‚à¤¡, à¤¦à¥‡à¤¹à¤°à¤¾à¤¦à¥‚à¤¨ à¤”à¤° à¤¦à¥‡à¤¶-à¤¦à¥à¤¨à¤¿à¤¯à¤¾ à¤•à¥€ à¤¸à¤­à¥€ à¤¤à¤¾à¤œà¤¼à¤¾ à¤¹à¤¿à¤‚à¤¦à¥€ à¤–à¤¬à¤°à¥‡à¤‚à¥¤",
 };
 
 export default async function HomePage() {
@@ -19,7 +19,7 @@ export default async function HomePage() {
 
   try {
     await connectDB();
-    news = (await News.find({ status: "published" })
+    news = (await (News as any).find({ status: "published" })
       .sort({ publishedAt: -1, createdAt: -1 })
       .lean()) as any[];
   } catch (error) {
@@ -36,7 +36,7 @@ export default async function HomePage() {
     <div className="container page-wrap">
       {featured && (
         <section className="section">
-          <h1 className="section-heading">आज की बड़ी खबर</h1>
+          <h1 className="section-heading">à¤†à¤œ à¤•à¥€ à¤¬à¤¡à¤¼à¥€ à¤–à¤¬à¤°</h1>
           <article className="hero-story">
             <Link
               href={`/news/n-${String(featured._id)}`}
@@ -71,13 +71,13 @@ export default async function HomePage() {
 
       <section className="section" aria-labelledby="latest-news-heading">
         <h2 id="latest-news-heading" className="section-heading">
-          {featured ? "सभी ताज़ा खबरें" : "ताज़ा खबरें"}
+          {featured ? "à¤¸à¤­à¥€ à¤¤à¤¾à¤œà¤¼à¤¾ à¤–à¤¬à¤°à¥‡à¤‚" : "à¤¤à¤¾à¤œà¤¼à¤¾ à¤–à¤¬à¤°à¥‡à¤‚"}
         </h2>
 
         {news.length === 0 ? (
           <div className="empty-state">
-            अभी कोई खबर प्रकाशित नहीं हुई है। नई खबरें प्रकाशित होते ही यहाँ
-            दिखाई देंगी।
+            à¤…à¤­à¥€ à¤•à¥‹à¤ˆ à¤–à¤¬à¤° à¤ªà¥à¤°à¤•à¤¾à¤¶à¤¿à¤¤ à¤¨à¤¹à¥€à¤‚ à¤¹à¥à¤ˆ à¤¹à¥ˆà¥¤ à¤¨à¤ˆ à¤–à¤¬à¤°à¥‡à¤‚ à¤ªà¥à¤°à¤•à¤¾à¤¶à¤¿à¤¤ à¤¹à¥‹à¤¤à¥‡ à¤¹à¥€ à¤¯à¤¹à¤¾à¤
+            à¤¦à¤¿à¤–à¤¾à¤ˆ à¤¦à¥‡à¤‚à¤—à¥€à¥¤
           </div>
         ) : latestNews.length === 0 ? (
           <div className="news-grid">
@@ -94,3 +94,5 @@ export default async function HomePage() {
     </div>
   );
 }
+
+

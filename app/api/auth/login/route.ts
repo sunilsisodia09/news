@@ -1,4 +1,4 @@
-
+﻿
 import { NextResponse } from "next/server";
 import bcrypt from "bcryptjs";
 import { z } from "zod";
@@ -78,7 +78,7 @@ export async function POST(request: Request) {
       return jsonResponse(
         {
           success: false,
-          error: "यूज़रनेम और पासवर्ड सही तरीके से भरें।",
+          error: "à¤¯à¥‚à¤œà¤¼à¤°à¤¨à¥‡à¤® à¤”à¤° à¤ªà¤¾à¤¸à¤µà¤°à¥à¤¡ à¤¸à¤¹à¥€ à¤¤à¤°à¥€à¤•à¥‡ à¤¸à¥‡ à¤­à¤°à¥‡à¤‚à¥¤",
         },
         400
       );
@@ -106,7 +106,7 @@ export async function POST(request: Request) {
     let admin;
 
     try {
-      admin = await Admin.findOne({
+      admin = await (Admin as any).findOne({
         username,
       }).exec();
     } catch (error) {
@@ -127,7 +127,7 @@ export async function POST(request: Request) {
       return jsonResponse(
         {
           success: false,
-          error: "यूज़रनेम या पासवर्ड गलत है।",
+          error: "à¤¯à¥‚à¤œà¤¼à¤°à¤¨à¥‡à¤® à¤¯à¤¾ à¤ªà¤¾à¤¸à¤µà¤°à¥à¤¡ à¤—à¤²à¤¤ à¤¹à¥ˆà¥¤",
         },
         401
       );
@@ -171,7 +171,7 @@ export async function POST(request: Request) {
       return jsonResponse(
         {
           success: false,
-          error: "यूज़रनेम या पासवर्ड गलत है।",
+          error: "à¤¯à¥‚à¤œà¤¼à¤°à¤¨à¥‡à¤® à¤¯à¤¾ à¤ªà¤¾à¤¸à¤µà¤°à¥à¤¡ à¤—à¤²à¤¤ à¤¹à¥ˆà¥¤",
         },
         401
       );
@@ -195,7 +195,7 @@ export async function POST(request: Request) {
     // 8. Successful login
     return jsonResponse({
       success: true,
-      message: "लॉगिन सफल हुआ।",
+      message: "à¤²à¥‰à¤—à¤¿à¤¨ à¤¸à¤«à¤² à¤¹à¥à¤†à¥¤",
     });
   } catch (error) {
     console.error("Unexpected login error:", error);
@@ -209,3 +209,4 @@ export async function POST(request: Request) {
     );
   }
 }
+

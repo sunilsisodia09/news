@@ -1,4 +1,4 @@
-import { notFound } from "next/navigation";
+﻿import { notFound } from "next/navigation";
 import mongoose from "mongoose";
 import { connectDB } from "@/lib/db";
 import News from "@/models/News";
@@ -31,7 +31,7 @@ async function findPublishedNews(rawSlug: string) {
     : "";
 
   if (compactId && mongoose.isValidObjectId(compactId)) {
-    const byId = await News.findOne({
+    const byId = await (News as any).findOne({
       _id: compactId,
       status: "published",
     }).lean();
@@ -40,12 +40,12 @@ async function findPublishedNews(rawSlug: string) {
   }
 
   const variants = Array.from(new Set([rawSlug, decodedSlug, encodeURIComponent(decodedSlug)]));
-  const exact = await News.findOne({ status: "published", slug: { $in: variants } }).lean();
+  const exact = await (News as any).findOne({ status: "published", slug: { $in: variants } }).lean();
   if (exact) return exact as any;
 
   // Older records may have a title-derived URL but a different/legacy stored slug.
   // Compare normalized title slugs only after the indexed exact lookup misses.
-  const published = await News.find({ status: "published" })
+  const published = await (News as any).find({ status: "published" })
     .select("title slug summary content category coverImage videoUrl author publishedAt createdAt")
     .sort({ publishedAt: -1, createdAt: -1 })
     .limit(500)
@@ -65,7 +65,7 @@ export async function generateMetadata({ params }: PageProps) {
   } catch (error) {
     console.error("Article metadata error:", error);
   }
-  return { title: "खबर नहीं मिली" };
+  return { title: "à¤–à¤¬à¤° à¤¨à¤¹à¥€à¤‚ à¤®à¤¿à¤²à¥€" };
 }
 
 export default async function ArticlePage({ params }: PageProps) {
@@ -90,14 +90,16 @@ export default async function ArticlePage({ params }: PageProps) {
         <h1 className="article-title">{news.title}</h1>
         {news.summary && <p className="article-summary">{news.summary}</p>}
         <div className="meta article-byline">
-          <span>रिपोर्ट: {news.author || "न्यूज़ डेस्क"}</span>
+          <span>à¤°à¤¿à¤ªà¥‹à¤°à¥à¤Ÿ: {news.author || "à¤¨à¥à¤¯à¥‚à¤œà¤¼ à¤¡à¥‡à¤¸à¥à¤•"}</span>
           <span>{formatDate(news.publishedAt || news.createdAt)}</span>
         </div>
         {coverUrl && !coverIsVideo && <img className="article-cover" src={coverUrl} alt={news.title} />}
         {coverIsVideo && <NewsMedia src={videoUrl} title={news.title} poster={coverIsVideo && videoUrl === coverUrl ? "" : coverUrl} className="article-video" autoplay />}
         <div className="article-content">{news.content}</div>
-        <div className="article-back-row"><a href="/">← सभी खबरों पर वापस जाएँ</a></div>
+        <div className="article-back-row"><a href="/">â† à¤¸à¤­à¥€ à¤–à¤¬à¤°à¥‹à¤‚ à¤ªà¤° à¤µà¤¾à¤ªà¤¸ à¤œà¤¾à¤à¤</a></div>
       </article>
     </div>
   );
 }
+
+

@@ -1,4 +1,30 @@
+
 import { NextResponse } from "next/server";
 import { connectDB } from "@/lib/db";
 import News from "@/models/News";
-export async function GET(_request: Request, { params }: { params: Promise<{ slug: string }> }) { try { const { slug } = await params; await connectDB(); const item = await News.findOne({ slug, status: "published" }).lean(); if (!item) return NextResponse.json({ error: "खबर नहीं मिली" }, { status: 404 }); return NextResponse.json({ news: item }); } catch { return NextResponse.json({ error: "सर्वर त्रुटि" }, { status: 500 }); } }
+
+export const runtime = "nodejs";
+export const dynamic = "force-dynamic";
+
+export async function GET() {
+  try {
+    await connectDB();
+
+    const items = await (News as any)
+      .find({ status: "published" })
+      .sort({ publishedAt: -1, createdAt: -1 })
+      .limit(100)
+      .lean();
+
+    return NextResponse.json({
+      news: items,
+    });
+  } catch (error) {
+    console.error("Public news API error:", error);
+
+    return NextResponse.json(
+      { error: "खबरें लोड नहीं हो सकीं" },
+      { status: 500 }
+    );
+  }
+}

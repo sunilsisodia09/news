@@ -1,4 +1,4 @@
-
+﻿
 import { NextResponse } from "next/server";
 import { z } from "zod";
 import mongoose from "mongoose";
@@ -15,7 +15,7 @@ const schema = z.object({
   coverImage: z.string().url().or(z.literal("")),
   coverImagePublicId: z.string().max(300).optional(),
   videoUrl: z.string().url().or(z.literal("")),
-  author: z.string().trim().max(100).default("न्यूज़ डेस्क"),
+  author: z.string().trim().max(100).default("à¤¨à¥à¤¯à¥‚à¤œà¤¼ à¤¡à¥‡à¤¸à¥à¤•"),
   status: z.enum(["draft", "published"]),
   isBreaking: z.boolean().default(false),
 });
@@ -66,22 +66,22 @@ export async function PATCH(
     const { id } = await params;
 
     if (!mongoose.isValidObjectId(id)) {
-      return NextResponse.json({ error: "गलत आईडी" }, { status: 400 });
+      return NextResponse.json({ error: "à¤—à¤²à¤¤ à¤†à¤ˆà¤¡à¥€" }, { status: 400 });
     }
 
     const body = schema.parse(await request.json());
 
     if (!CATEGORIES.some((c) => c.slug === body.category)) {
-      return NextResponse.json({ error: "गलत श्रेणी" }, { status: 400 });
+      return NextResponse.json({ error: "à¤—à¤²à¤¤ à¤¶à¥à¤°à¥‡à¤£à¥€" }, { status: 400 });
     }
 
     await connectDB();
 
-    const old = await News.findById(id);
+    const old = await (News as any).findById(id);
 
     if (!old) {
       return NextResponse.json(
-        { error: "खबर नहीं मिली" },
+        { error: "à¤–à¤¬à¤° à¤¨à¤¹à¥€à¤‚ à¤®à¤¿à¤²à¥€" },
         { status: 404 }
       );
     }
@@ -105,7 +105,7 @@ export async function PATCH(
   } catch (e: any) {
     if (e?.name === "ZodError") {
       return NextResponse.json(
-        { error: "कृपया सभी आवश्यक फ़ील्ड जाँचें।" },
+        { error: "à¤•à¥ƒà¤ªà¤¯à¤¾ à¤¸à¤­à¥€ à¤†à¤µà¤¶à¥à¤¯à¤• à¤«à¤¼à¥€à¤²à¥à¤¡ à¤œà¤¾à¤à¤šà¥‡à¤‚à¥¤" },
         { status: 400 }
       );
     }
@@ -114,8 +114,8 @@ export async function PATCH(
       {
         error:
           e?.message === "UNAUTHORIZED"
-            ? "लॉगिन आवश्यक है"
-            : "खबर अपडेट नहीं हुई",
+            ? "à¤²à¥‰à¤—à¤¿à¤¨ à¤†à¤µà¤¶à¥à¤¯à¤• à¤¹à¥ˆ"
+            : "à¤–à¤¬à¤° à¤…à¤ªà¤¡à¥‡à¤Ÿ à¤¨à¤¹à¥€à¤‚ à¤¹à¥à¤ˆ",
       },
       { status: e?.message === "UNAUTHORIZED" ? 401 : 500 }
     );
@@ -132,16 +132,16 @@ export async function DELETE(
     const { id } = await params;
 
     if (!mongoose.isValidObjectId(id)) {
-      return NextResponse.json({ error: "गलत आईडी" }, { status: 400 });
+      return NextResponse.json({ error: "à¤—à¤²à¤¤ à¤†à¤ˆà¤¡à¥€" }, { status: 400 });
     }
 
     await connectDB();
 
-    const item = await News.findByIdAndDelete(id);
+    const item = await (News as any).findByIdAndDelete(id);
 
     if (!item) {
       return NextResponse.json(
-        { error: "खबर नहीं मिली" },
+        { error: "à¤–à¤¬à¤° à¤¨à¤¹à¥€à¤‚ à¤®à¤¿à¤²à¥€" },
         { status: 404 }
       );
     }
@@ -152,10 +152,11 @@ export async function DELETE(
       {
         error:
           e?.message === "UNAUTHORIZED"
-            ? "लॉगिन आवश्यक है"
-            : "खबर डिलीट नहीं हुई",
+            ? "à¤²à¥‰à¤—à¤¿à¤¨ à¤†à¤µà¤¶à¥à¤¯à¤• à¤¹à¥ˆ"
+            : "à¤–à¤¬à¤° à¤¡à¤¿à¤²à¥€à¤Ÿ à¤¨à¤¹à¥€à¤‚ à¤¹à¥à¤ˆ",
       },
       { status: e?.message === "UNAUTHORIZED" ? 401 : 500 }
     );
   }
 }
+
